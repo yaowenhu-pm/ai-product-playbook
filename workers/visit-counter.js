@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 
-const allowedOrigin = "https://yaowenhu-uestc.github.io";
+const allowedOrigin = "https://yaowenhu-pm.github.io";
 
 function chinaDay() {
   const values = Object.fromEntries(
@@ -31,11 +31,15 @@ export default {
       return new Response("Forbidden", { status: 403 });
     }
 
+    if (new URL(request.url).pathname !== "/count") {
+      return new Response("Not Found", { status: 404, headers: corsHeaders() });
+    }
+
     if (request.method === "OPTIONS") {
       return new Response(null, { headers: corsHeaders() });
     }
 
-    if (request.method !== "POST" || new URL(request.url).pathname !== "/count") {
+    if (request.method !== "POST") {
       return new Response("Not Found", { status: 404, headers: corsHeaders() });
     }
 

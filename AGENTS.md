@@ -7,12 +7,13 @@ This repository publishes a VitePress online book. Numbered chapters live in `mo
 ## Build, Test, and Development Commands
 
 - `npm run docs:dev` — regenerate the content index and start local development.
+- `npm run check` — run regression tests and verify committed content indexes without rewriting them.
 - `npm run docs:build` — regenerate the index and build `.vitepress/dist`; run before every commit.
 - `npm run docs:preview` — serve the existing production build locally.
 - `npx wrangler deploy` — deploy the visit-counter Worker only when its code or configuration changes.
 - `git diff --check` — catch whitespace errors before committing.
 
-There is no separate test suite. A successful `npm run docs:build`, correct generated chapter count, and a manual check of changed links are the required validation baseline.
+Run `npm run check` and `npm run docs:build` before committing. Regression tests cover deployment filters, generated-index parity, and Worker request handling. Correct generated chapter count and a manual check of changed links remain part of the required validation baseline. If chapter titles or membership change, run `npm run docs:prepare` and commit both generated outputs.
 
 ## Content, Style, and Naming
 

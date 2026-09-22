@@ -76,14 +76,24 @@ if (!readme.includes("<!-- CONTENTS:START -->") || !readme.includes("<!-- CONTEN
   throw new Error("README.md 缺少自动目录标记");
 }
 
-await mkdir(".vitepress/generated", { recursive: true });
-await writeFile(
-  ".vitepress/generated/content-index.ts",
-  `// 由 scripts/generate-content-index.mjs 自动生成，请勿手动编辑。\nexport const contentGroups = ${JSON.stringify(contentGroups, null, 2)} as const;\nexport const contentCount = ${contentCount};\nexport const supplementaryCount = ${supplementaryCount};\n`,
-);
-await writeFile(
-  "README.md",
-  readme.replace(/<!-- CONTENTS:START -->[\s\S]*<!-- CONTENTS:END -->/, `<!-- CONTENTS:START -->\n\n${catalog}\n\n<!-- CONTENTS:END -->`),
-);
+const outputs = [
+  [".vitepress/generated/content-index.ts", `// 由 scripts/generate-content-index.mjs 自动生成，请勿手动编辑。\nexport const contentGroups = ${JSON.stringify(contentGroups, null, 2)} as const;\nexport const contentCount = ${contentCount};\nexport const supplementaryCount = ${supplementaryCount};\n`],
+  ["README.md", readme.replace(/<!-- CONTENTS:START -->[\s\S]*<!-- CONTENTS:END -->/, `<!-- CONTENTS:START -->\n\n${catalog}\n\n<!-- CONTENTS:END -->`)],
+];
 
-console.log(`已索引 ${contentCount} 章正文与 ${supplementaryCount} 篇工具/案例，已更新仓库总目录。`);
+if (process.argv.includes("--check")) {
+  for (const [path, expected] of outputs) {
+    const actual = await readFile(path, "utf8").catch((error) => {
+      if (error.code === "ENOENT") return "";
+      throw error;
+    });
+    if (actual.replace(/\r\n/g, "\n") !== expected.replace(/\r\n/g, "\n")) {
+      throw new Error(`${path} 已过期，请运行 npm run docs:prepare 并提交生成结果。`);
+    }
+  }
+  console.log(`目录检查通过：${contentCount} 章正文与 ${supplementaryCount} 篇工具/案例。`);
+} else {
+  await mkdir(".vitepress/generated", { recursive: true });
+  for (const [path, content] of outputs) await writeFile(path, content);
+  console.log(`已索引 ${contentCount} 章正文与 ${supplementaryCount} 篇工具/案例，已更新仓库总目录。`);
+}

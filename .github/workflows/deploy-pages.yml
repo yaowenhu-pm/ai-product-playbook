@@ -4,17 +4,17 @@ on:
   push:
     branches: [main]
     paths:
-      - "product-notes/**"
-      - "agent/**"
-      - "prompts/**"
-      - "skills/**"
-      - "learning/**"
-      - "resources/**"
+      - "model/**"
+      - "platform/**"
+      - "applications/**"
+      - "toolkit/**"
+      - "cases/**"
       - ".vitepress/**"
       - "scripts/**"
       - "index.md"
       - "package.json"
       - "package-lock.json"
+      - ".github/workflows/deploy-pages.yml"
   schedule:
     - cron: "0 3 * * *"
   workflow_dispatch:
@@ -39,6 +39,7 @@ jobs:
           cache: npm
       - uses: actions/configure-pages@v5
       - run: npm ci
+      - run: npm run check
       - run: npm run docs:build
       - uses: actions/upload-pages-artifact@v3
         with:
