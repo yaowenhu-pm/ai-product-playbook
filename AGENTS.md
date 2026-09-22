@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository publishes a VitePress online book. Numbered chapters live in `model/`, `platform/`, and `applications/`. Reusable, unnumbered assets live in `toolkit/`; concise supporting examples live in `cases/`. Do not create duplicate article bodies under `book/` or elsewhere. `scripts/generate-content-index.mjs` scans those directories and generates the VitePress index plus the marked catalogue in `README.md`. Theme code is in `.vitepress/theme/`, site configuration in `.vitepress/config.ts`, and the visit counter Worker in `workers/visit-counter.js` with `wrangler.jsonc`.
+This repository publishes a VitePress online book. Numbered chapters live in `model/`, `platform/`, and `applications/`. Reusable, unnumbered assets live in `toolkit/`; concise supporting examples live in `cases/`. Do not create duplicate article bodies under `book/` or elsewhere. `scripts/generate-content-index.mjs` scans those directories and generates the VitePress index plus the marked catalogue in `README.md`. Theme code is in `.vitepress/theme/` and site configuration is in `.vitepress/config.ts`.
 
 ## Build, Test, and Development Commands
 
@@ -10,10 +10,9 @@ This repository publishes a VitePress online book. Numbered chapters live in `mo
 - `npm run check` — run regression tests and verify committed content indexes without rewriting them.
 - `npm run docs:build` — regenerate the index and build `.vitepress/dist`; run before every commit.
 - `npm run docs:preview` — serve the existing production build locally.
-- `npx wrangler deploy` — deploy the visit-counter Worker only when its code or configuration changes.
 - `git diff --check` — catch whitespace errors before committing.
 
-Run `npm run check` and `npm run docs:build` before committing. Regression tests cover deployment filters, generated-index parity, and Worker request handling. Correct generated chapter count and a manual check of changed links remain part of the required validation baseline. If chapter titles or membership change, run `npm run docs:prepare` and commit both generated outputs.
+Run `npm run check` and `npm run docs:build` before committing. Regression tests cover deployment filters and generated-index parity. Correct generated chapter count and a manual check of changed links remain part of the required validation baseline. If chapter titles or membership change, run `npm run docs:prepare` and commit both generated outputs.
 
 ## Content, Style, and Naming
 
@@ -25,4 +24,4 @@ Use concise Conventional-Commit-style prefixes when applicable: `feat:`, `fix:`,
 
 ## Security & Configuration
 
-Do not commit Cloudflare tokens, Worker credentials, or local `.env` files. The counter accepts only the production GitHub Pages origin; retain that restriction unless the public domain changes.
+Do not commit credentials or local `.env` files. The book is a static GitHub Pages site and does not require an external visit-counter service.

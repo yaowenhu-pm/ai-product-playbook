@@ -18,6 +18,5 @@ import { withBase } from "vitepress";
       <a class="directory-link" href="#contents">按目录浏览 <span aria-hidden="true">↓</span></a>
       <a class="github-link" href="https://github.com/yaowenhu-pm/ai-product-playbook">GitHub <span aria-hidden="true">↗</span></a>
     </div>
-    <VisitStats />
   </main>
 </template>

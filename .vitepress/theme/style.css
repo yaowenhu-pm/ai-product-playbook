@@ -18,8 +18,6 @@ body { color: var(--ink); background: linear-gradient(90deg, var(--paper-alt) 0,
 .start:hover { background: var(--accent); color: var(--paper); }
 .directory-link, .github-link { color: var(--ink); text-decoration: none; font: 600 14px/1 var(--vp-font-family-base); }
 .directory-link:hover, .github-link:hover { color: var(--accent); }
-.visit-stats { margin: 0; color: var(--muted); font: 14px/1 var(--vp-font-family-base); }
-.visit-stats strong { color: var(--ink); font-variant-numeric: tabular-nums; }
 .content-directory { max-width: 1000px; margin: 0 auto; padding: 0 5vw 14vh; }
 .content-directory > h2 { max-width: 620px; margin: 18px 0 54px; font-size: clamp(30px, 4vw, 46px); line-height: 1.2; letter-spacing: -.045em; }
 .content-group { border-top: 1px solid var(--line); padding: 20px 0 24px; }

@@ -18,14 +18,14 @@ test("every generator content directory triggers a deployment", () => {
 });
 
 test("site configuration and workflow fixes trigger deployment", () => {
-  for (const path of [".vitepress/config.ts", ".vitepress/theme/components/VisitStats.vue",
+  for (const path of [".vitepress/config.ts", ".vitepress/theme/components/HomeHero.vue",
     "scripts/generate-content-index.mjs", "index.md", "package.json", "package-lock.json",
     ".github/workflows/deploy-pages.yml"]) assert.ok(selects(path), path);
 });
 
 test("unrelated files and retired directories do not trigger deployment", () => {
   for (const path of ["README.md", "AGENTS.md", "LICENSE", "inbox/draft.md",
-    "workers/visit-counter.js", "tests/visit-counter.test.mjs", "product-notes/old.md",
+    "tests/deploy-workflow.test.mjs", "product-notes/old.md",
     "agent/old.md", "prompts/old.md", "skills/old.md", "learning/old.md", "resources/old.md"]) {
     assert.equal(selects(path), false, path);
   }
