@@ -36,7 +36,7 @@ AI 产品经理的实践手册。
 | 第 8 章 | [权限、安全与人机交接](platform/04-permissions-and-handoffs.md) |
 | 第 9 章 | [延迟、成本与可观测性](platform/05-latency-cost-observability.md) |
 
-### 第三部 · 产品与应用（第 10–13 章）
+### 第三部 · 产品与应用（第 10–14 章）
 
 | 章节 | 文章 |
 | --- | --- |
@@ -44,6 +44,7 @@ AI 产品经理的实践手册。
 | 第 11 章 | [团队 AI：从 Bot 到团队成员](applications/02-team-ai.md) |
 | 第 12 章 | [小团队内部 AI 工具的采纳度量](applications/03-adoption-metrics.md) |
 | 第 13 章 | [内容产品的编辑抽象：给用户语义模型，而不是代码](applications/04-semantic-content-editor.md) |
+| 第 14 章 | [简洁的 AI 工作台：让用户交代任务，尽快获得结果](applications/05-task-delegation-and-first-use.md) |
 
 ### 工具箱（4 篇）
 

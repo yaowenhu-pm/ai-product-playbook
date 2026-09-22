@@ -115,13 +115,19 @@ export const contentGroups = [
         "link": "/applications/04-semantic-content-editor",
         "chapter": 13,
         "text": "第 13 章 · 内容产品的编辑抽象：给用户语义模型，而不是代码"
+      },
+      {
+        "title": "简洁的 AI 工作台：让用户交代任务，尽快获得结果",
+        "link": "/applications/05-task-delegation-and-first-use",
+        "chapter": 14,
+        "text": "第 14 章 · 简洁的 AI 工作台：让用户交代任务，尽快获得结果"
       }
     ],
     "chapterRange": [
       10,
-      13
+      14
     ],
-    "chapterLabel": "第 10–13 章"
+    "chapterLabel": "第 10–14 章"
   },
   {
     "directory": "toolkit",
@@ -184,5 +190,5 @@ export const contentGroups = [
     "chapterLabel": "2 篇"
   }
 ] as const;
-export const contentCount = 13;
+export const contentCount = 14;
 export const supplementaryCount = 6;
