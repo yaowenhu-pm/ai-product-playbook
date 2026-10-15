@@ -46,7 +46,7 @@ AI 产品经理的实践手册。
 | 第 13 章 | [内容产品的编辑抽象：给用户语义模型，而不是代码](applications/04-semantic-content-editor.md) |
 | 第 14 章 | [简洁的 AI 工作台：让用户交代任务，尽快获得结果](applications/05-task-delegation-and-first-use.md) |
 
-### 工具箱（4 篇）
+### 工具箱（5 篇）
 
 | 内容 |
 | --- |
@@ -54,6 +54,7 @@ AI 产品经理的实践手册。
 | [第三方集成接入自检 Prompt](toolkit/02-integration-checklist.md) |
 | [文件驱动的复杂任务工作流](toolkit/03-file-driven-workflow.md) |
 | [视觉偏好盲测协议与 VLM 有序偏好抽取 Prompt](toolkit/04-visual-evaluation.md) |
+| [先看原型，再开发：按改动选择协作方式](toolkit/05-prototype-before-development.md) |
 
 ### 案例库（2 篇）
 

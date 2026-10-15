@@ -160,10 +160,16 @@ export const contentGroups = [
         "link": "/toolkit/04-visual-evaluation",
         "chapter": null,
         "text": "视觉偏好盲测协议与 VLM 有序偏好抽取 Prompt"
+      },
+      {
+        "title": "先看原型，再开发：按改动选择协作方式",
+        "link": "/toolkit/05-prototype-before-development",
+        "chapter": null,
+        "text": "先看原型，再开发：按改动选择协作方式"
       }
     ],
     "chapterRange": null,
-    "chapterLabel": "4 篇"
+    "chapterLabel": "5 篇"
   },
   {
     "directory": "cases",
@@ -191,4 +197,4 @@ export const contentGroups = [
   }
 ] as const;
 export const contentCount = 14;
-export const supplementaryCount = 6;
+export const supplementaryCount = 7;
