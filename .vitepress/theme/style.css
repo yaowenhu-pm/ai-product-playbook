@@ -38,3 +38,8 @@ body { color: var(--ink); background: linear-gradient(90deg, var(--paper-alt) 0,
 @media (min-width: 1440px) { :root { --toggle-edge-left: calc((100vw - var(--vp-layout-max-width)) / 2 + 12px); --sidebar-toggle-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width) - 58px); --outline-toggle-left: calc((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width) + 12px); } html.sidebar-collapsed .VPContent.has-sidebar, html.sidebar-collapsed .VPNavBar.has-sidebar .content, html.sidebar-collapsed .VPNavBar.has-sidebar .divider, html.sidebar-collapsed .VPLocalNav.has-sidebar { padding-left: calc((100vw - var(--vp-layout-max-width)) / 2); } }
 @media (prefers-reduced-motion: reduce) { .panel-toggle, .VPSidebar, .VPDoc .aside, .VPContent { transition: none !important; } }
 @media (max-width: 640px) { .home-hero { padding-top: 72px; } .content-group ul { columns: 1; } .content-directory > h2 { margin-bottom: 42px; } }
+
+.github-source { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; height: 44px; color: var(--ink); border-radius: 8px; }
+.github-source:hover { color: var(--accent); }
+.github-source:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.github-source svg { display: block; }
