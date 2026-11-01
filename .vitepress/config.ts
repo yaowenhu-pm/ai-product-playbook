@@ -16,10 +16,10 @@ export default defineConfig({
   srcExclude: ["inbox/**", "README.md"],
   head: [["script", {}, directoryStateScript]],
   themeConfig: {
+    socialLinks: [{ icon: "github", link: "https://github.com/yaowenhu-pm/ai-product-playbook", ariaLabel: "在 GitHub 查看项目源码" }],
     nav: [
       { text: "首页", link: "/" },
       { text: "目录", link: "/#contents" },
-      { text: "GitHub", link: "https://github.com/yaowenhu-pm/ai-product-playbook" },
     ],
     sidebar: contentGroups.map(({ partLabel, items }) => ({ text: partLabel, items })),
     aside: "left",
