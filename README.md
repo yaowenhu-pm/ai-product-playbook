@@ -2,7 +2,9 @@
 
 AI 产品经理的实践手册。
 
-在线阅读：[《AI Product Playbook：AI 产品经理的实践手册》](https://yaowenhu-pm.github.io/ai-product-playbook/)
+在线阅读：[《AI Product Playbook：AI 产品经理的实践手册》](https://yaowenhu.cn/ai-product-playbook/)
+
+作者：[胡耀文（Yaowen Hu）](https://yaowenhu.cn/)，AI 产品经理，电子科技大学行政管理专业在读。
 
 这是一本持续更新的公开在线书，从模型能力与边界、Agent 系统与平台、产品与应用三个层次，整理 AI 产品实践中的真实问题、判断和方法。
 

@@ -18,7 +18,7 @@ import { contentCount, contentGroups, supplementaryCount } from "../../generated
       </ul>
     </div>
     <footer class="home-signature">
-      <p>胡耀文</p>
+      <p><a href="https://yaowenhu.cn/">胡耀文</a></p>
       <span>持续记录 AI 产品实践中的有效判断与真实问题。</span>
     </footer>
   </section>

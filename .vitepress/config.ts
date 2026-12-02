@@ -10,7 +10,7 @@ const directoryStateScript = `try {
 export default defineConfig({
   lang: "zh-CN",
   title: "AI Product Playbook",
-  description: "AI 产品经理的实践手册",
+  description: "胡耀文（Yaowen Hu）的 AI 产品经理实践手册，记录产品判断、Agent 系统与真实问题。",
   base: "/ai-product-playbook/",
   cleanUrls: true,
   srcExclude: ["inbox/**", "README.md"],
