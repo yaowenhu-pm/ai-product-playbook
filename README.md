@@ -1,23 +1,20 @@
-# AI Product Playbook
+# AI 产品经理实践手册 · AI Product Playbook
 
-AI 产品经理的实践手册。
+模型连续演示成功十次，能放进正式流程吗？这本手册写给要决定功能能否上线、出错后如何恢复、团队是否真正获益的产品经理。
 
-在线阅读：[《AI Product Playbook：AI 产品经理的实践手册》](https://yaowenhu.cn/ai-product-playbook/)
+[在线阅读](https://yaowenhu.cn/ai-product-playbook/) · [作者胡耀文](https://yaowenhu.cn/) · [英文评测与需求模板](https://github.com/yaowenhu-pm/awesome-ai-product-management)
 
-作者：[胡耀文（Yaowen Hu）](https://yaowenhu.cn/)，AI 产品经理，电子科技大学行政管理专业在读。
-
-这是一本持续更新的公开在线书，从模型能力与边界、Agent 系统与平台、产品与应用三个层次，整理 AI 产品实践中的真实问题、判断和方法。
-
-## 为什么写这本书
-
-- 模型层讨论能力和边界，不把版本参数写成永恒规律。
-- 平台层讨论如何把不稳定能力变成可控、可靠、可观测的系统。
-- 应用层讨论用户价值、交互、采纳和责任边界。
-- Prompt、Checklist 和案例不占用正文篇幅，分别进入工具箱与案例库。
-
-## 全书目录
+按问题选读，或从模型能力、Agent 系统到实际应用依次阅读。工具箱提供可复制的检查方法，案例库记录具体情境。标明假设或示例的数字用于练习，原始实践的日期保留在章首。
 
 <!-- CONTENTS:START -->
+
+## 按问题选读
+
+- **一个 AI 功能可以上线了吗？** [画能力边界](model/01-designing-with-model-boundaries.md) → [验证输出](model/03-uncertainty-and-validation.md)。写出能复测的验收样例。
+- **自动任务漏跑或重复了怎么办？** [检查任务可靠性](platform/03-agent-reliability.md) → [看增量镜像案例](cases/02-incremental-mirroring.md)。列出中断后的恢复办法。
+- **团队真的用起来了吗？** [定义有效使用](applications/03-adoption-metrics.md) → [观察首次任务](applications/05-task-delegation-and-first-use.md)。找出首次使用卡住的步骤。
+
+## 全书目录
 
 ### 第一部 · 模型能力与边界（第 1–4 章）
 
@@ -26,7 +23,7 @@ AI 产品经理的实践手册。
 | 第 1 章 | [用模型的稳定能力设计产品](model/01-designing-with-model-boundaries.md) |
 | 第 2 章 | [Context、检索与信息压缩](model/02-context-retrieval-compression.md) |
 | 第 3 章 | [模型输出的约束与验证](model/03-uncertainty-and-validation.md) |
-| 第 4 章 | [产品手记-03](model/04-when-answers-get-cheaper.md) |
+| 第 4 章 | [手记 · 当答案越来越便宜，什么值得我们追问？](model/04-when-answers-get-cheaper.md) |
 
 ### 第二部 · Agent 系统与平台（第 5–9 章）
 

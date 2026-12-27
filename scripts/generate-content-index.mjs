@@ -11,7 +11,8 @@ const groups = [
 
 const titleOf = async (path) => {
   const markdown = await readFile(path, "utf8");
-  return markdown.match(/^#\s+(.+)$/m)?.[1] ?? path.split("/").at(-1).replace(/\.md$/, "");
+  const readingTitle = markdown.match(/^<!-- reading-title: (.+) -->$/m)?.[1];
+  return readingTitle ?? markdown.match(/^#\s+(.+)$/m)?.[1] ?? path.split("/").at(-1).replace(/\.md$/, "");
 };
 
 const contentGroups = await Promise.all(
@@ -61,6 +62,39 @@ for (const group of contentGroups) {
   }));
 }
 
+// Only rewrite the chapter marker. A missing or malformed heading needs editorial review.
+const chapterUpdates = [];
+const routes = new Set();
+for (const group of contentGroups) {
+  for (const item of group.items) {
+    routes.add(item.link);
+    if (!group.numbered) continue;
+    const path = item.link.slice(1) + ".md";
+    const source = await readFile(path, "utf8");
+    const marker = /^> \*\*第[一二三]部 · [^\r\n]+ · 第\d+章\*\*$/gm;
+    if (source.match(marker)?.length !== 1) throw new Error(`${path} 缺少唯一章首标记`);
+    const expected = source.replace(marker, `> **${group.partLabel} · 第${item.chapter}章**`);
+    if (source !== expected) chapterUpdates.push([path, expected]);
+  }
+}
+
+const readingPaths = [
+  { question: "一个 AI 功能可以上线了吗？", result: "写出能复测的验收样例。",
+    steps: [["画能力边界", "/model/01-designing-with-model-boundaries"], ["验证输出", "/model/03-uncertainty-and-validation"]] },
+  { question: "自动任务漏跑或重复了怎么办？", result: "列出中断后的恢复办法。",
+    steps: [["检查任务可靠性", "/platform/03-agent-reliability"], ["看增量镜像案例", "/cases/02-incremental-mirroring"]] },
+  { question: "团队真的用起来了吗？", result: "找出首次使用卡住的步骤。",
+    steps: [["定义有效使用", "/applications/03-adoption-metrics"], ["观察首次任务", "/applications/05-task-delegation-and-first-use"]] },
+];
+for (const { steps } of readingPaths) {
+  for (const [, link] of steps) {
+    if (!routes.has(link)) throw new Error(`选读链接没有对应文章：${link}`);
+  }
+}
+const readingList = readingPaths.map(({ question, result, steps }) =>
+  `- **${question}** ${steps.map(([label, link]) => `[${label}](${link.slice(1)}.md)`).join(" → ")}。${result}`
+).join("\n");
+
 const catalog = contentGroups
   .map(({ chapterLabel, items, partLabel, numbered }) => {
     if (!numbered) {
@@ -77,8 +111,9 @@ if (!readme.includes("<!-- CONTENTS:START -->") || !readme.includes("<!-- CONTEN
 }
 
 const outputs = [
-  [".vitepress/generated/content-index.ts", `// 由 scripts/generate-content-index.mjs 自动生成，请勿手动编辑。\nexport const contentGroups = ${JSON.stringify(contentGroups, null, 2)} as const;\nexport const contentCount = ${contentCount};\nexport const supplementaryCount = ${supplementaryCount};\n`],
-  ["README.md", readme.replace(/<!-- CONTENTS:START -->[\s\S]*<!-- CONTENTS:END -->/, `<!-- CONTENTS:START -->\n\n${catalog}\n\n<!-- CONTENTS:END -->`)],
+  ...chapterUpdates,
+  [".vitepress/generated/content-index.ts", `// 由 scripts/generate-content-index.mjs 自动生成，请勿手动编辑。\nexport const contentGroups = ${JSON.stringify(contentGroups, null, 2)} as const;\nexport const readingPaths = ${JSON.stringify(readingPaths, null, 2)} as const;\nexport const contentCount = ${contentCount};\nexport const supplementaryCount = ${supplementaryCount};\n`],
+  ["README.md", readme.replace(/<!-- CONTENTS:START -->[\s\S]*<!-- CONTENTS:END -->/, `<!-- CONTENTS:START -->\n\n## 按问题选读\n\n${readingList}\n\n## 全书目录\n\n${catalog}\n\n<!-- CONTENTS:END -->`)],
 ];
 
 if (process.argv.includes("--check")) {

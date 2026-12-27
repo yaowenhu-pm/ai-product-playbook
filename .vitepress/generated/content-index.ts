@@ -27,10 +27,10 @@ export const contentGroups = [
         "text": "第 3 章 · 模型输出的约束与验证"
       },
       {
-        "title": "产品手记-03",
+        "title": "手记 · 当答案越来越便宜，什么值得我们追问？",
         "link": "/model/04-when-answers-get-cheaper",
         "chapter": 4,
-        "text": "第 4 章 · 产品手记-03"
+        "text": "第 4 章 · 手记 · 当答案越来越便宜，什么值得我们追问？"
       }
     ],
     "chapterRange": [
@@ -194,6 +194,50 @@ export const contentGroups = [
     ],
     "chapterRange": null,
     "chapterLabel": "2 篇"
+  }
+] as const;
+export const readingPaths = [
+  {
+    "question": "一个 AI 功能可以上线了吗？",
+    "result": "写出能复测的验收样例。",
+    "steps": [
+      [
+        "画能力边界",
+        "/model/01-designing-with-model-boundaries"
+      ],
+      [
+        "验证输出",
+        "/model/03-uncertainty-and-validation"
+      ]
+    ]
+  },
+  {
+    "question": "自动任务漏跑或重复了怎么办？",
+    "result": "列出中断后的恢复办法。",
+    "steps": [
+      [
+        "检查任务可靠性",
+        "/platform/03-agent-reliability"
+      ],
+      [
+        "看增量镜像案例",
+        "/cases/02-incremental-mirroring"
+      ]
+    ]
+  },
+  {
+    "question": "团队真的用起来了吗？",
+    "result": "找出首次使用卡住的步骤。",
+    "steps": [
+      [
+        "定义有效使用",
+        "/applications/03-adoption-metrics"
+      ],
+      [
+        "观察首次任务",
+        "/applications/05-task-delegation-and-first-use"
+      ]
+    ]
   }
 ] as const;
 export const contentCount = 14;
