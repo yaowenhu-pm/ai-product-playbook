@@ -35,7 +35,7 @@
 | 第 8 章 | [权限、安全与人机交接](platform/04-permissions-and-handoffs.md) |
 | 第 9 章 | [延迟、成本与可观测性](platform/05-latency-cost-observability.md) |
 
-### 第三部 · 产品与应用（第 10–14 章）
+### 第三部 · 产品与应用（第 10–15 章）
 
 | 章节 | 文章 |
 | --- | --- |
@@ -44,6 +44,7 @@
 | 第 12 章 | [小团队内部 AI 工具的采纳度量](applications/03-adoption-metrics.md) |
 | 第 13 章 | [内容产品的编辑抽象：给用户语义模型，而不是代码](applications/04-semantic-content-editor.md) |
 | 第 14 章 | [简洁的 AI 工作台：让用户交代任务，尽快获得结果](applications/05-task-delegation-and-first-use.md) |
+| 第 15 章 | [把返工变成规则](applications/06-ai-setup.md) |
 
 ### 工具箱（5 篇）
 
@@ -74,4 +75,4 @@
 
 ## License
 
-MIT
+MIT。第 15 章《把返工变成规则》单独采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)，限非商业使用。

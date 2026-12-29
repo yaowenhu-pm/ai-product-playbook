@@ -121,13 +121,19 @@ export const contentGroups = [
         "link": "/applications/05-task-delegation-and-first-use",
         "chapter": 14,
         "text": "第 14 章 · 简洁的 AI 工作台：让用户交代任务，尽快获得结果"
+      },
+      {
+        "title": "把返工变成规则",
+        "link": "/applications/06-ai-setup",
+        "chapter": 15,
+        "text": "第 15 章 · 把返工变成规则"
       }
     ],
     "chapterRange": [
       10,
-      14
+      15
     ],
-    "chapterLabel": "第 10–14 章"
+    "chapterLabel": "第 10–15 章"
   },
   {
     "directory": "toolkit",
@@ -240,5 +246,5 @@ export const readingPaths = [
     ]
   }
 ] as const;
-export const contentCount = 14;
+export const contentCount = 15;
 export const supplementaryCount = 7;
